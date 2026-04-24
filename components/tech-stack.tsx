@@ -1,19 +1,22 @@
-import { SiDocker, SiPostgresql, SiReact, SiTypescript, SiNodedotjs } from 'react-icons/si';
+import { SiDocker, SiDrizzle, SiFastify, SiNextdotjs, SiPostgresql, SiReact, SiTypescript, SiNodedotjs } from 'react-icons/si';
 
-type Props = { id?: string; items: readonly string[] };
+type Props = { id?: string; items: readonly string[]; title?: string };
 
 const stackIcons = {
   'Node.js': SiNodedotjs,
   TypeScript: SiTypescript,
+  Fastify: SiFastify,
+  'Next.js': SiNextdotjs,
   React: SiReact,
   PostgreSQL: SiPostgresql,
+  Drizzle: SiDrizzle,
   Docker: SiDocker,
 } as const;
 
-export function TechStack({ id, items }: Props) {
+export function TechStack({ id, items, title = 'Tech Stack' }: Props) {
   return (
     <div id={id} className="mt-10">
-      <p className="section-title text-[0.68rem]">Tech Stack</p>
+      <p className="section-title text-[0.68rem]">{title}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         {items.map((item) => (
           <div

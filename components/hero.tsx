@@ -19,7 +19,7 @@ export function Hero({ data }: Props) {
 
           <div className="mt-8 max-w-[560px]">
             <h1 className="text-[3.5rem] font-semibold tracking-[-0.065em] text-white sm:text-[4.25rem] xl:text-[5.15rem]">
-              <span className="block text-white/92">Hi, I&apos;m</span>
+              <span className="block text-white/92">{data.headlinePrefix}</span>
               <span className="bg-[linear-gradient(135deg,#dcbcff,#8a4dff_55%,#6c79ff)] bg-clip-text text-transparent">{data.name}</span>
             </h1>
             <p className="mt-5 text-[1.35rem] font-medium tracking-[-0.03em] text-white/72 sm:text-[1.72rem]">{data.subtitle}</p>
@@ -28,14 +28,14 @@ export function Hero({ data }: Props) {
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Button href="/projects">
-              View Projects <ArrowRightIcon className="h-4 w-4" />
+              {data.ui.viewProjects} <ArrowRightIcon className="h-4 w-4" />
             </Button>
             <Button href="/contact" variant="secondary">
-              Contact Me
+              {data.ui.contactMe}
             </Button>
           </div>
 
-          <TechStack id="skills" items={data.techStack} />
+          <TechStack id="skills" items={data.techStack} title={data.ui.techStack} />
         </div>
 
         <div className="order-1 relative flex h-[440px] items-center justify-center sm:h-[520px] xl:order-2 xl:h-[72vh] xl:justify-end">

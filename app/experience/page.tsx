@@ -1,11 +1,5 @@
-import { PortfolioShell } from '@/components/layout/portfolio-shell';
-import { ExperienceContent } from '@/components/pages/experience-content';
-import { portfolioData } from '@/data/portfolio';
+import { PortfolioPage } from '@/components/layout/portfolio-page';
 
 export default function Page() {
-  return (
-    <PortfolioShell data={portfolioData}>
-      <ExperienceContent />
-    </PortfolioShell>
-  );
+  return <PortfolioPage page="experience" />;
 }

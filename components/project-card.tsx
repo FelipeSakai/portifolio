@@ -10,7 +10,7 @@ export function ProjectCard({ data }: Props) {
       <div className="grid gap-5 xl:grid-cols-[minmax(320px,0.78fr)_minmax(0,1.22fr)]">
         <div className="flex flex-col justify-between rounded-[28px] border border-white/[0.05] bg-white/[0.045] p-5 lg:p-6">
           <div>
-            <p className="section-title text-[0.68rem]">Featured Project</p>
+            <p className="section-title text-[0.68rem]">{data.ui.featuredProject}</p>
             <div className="mt-4 flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,rgba(138,77,255,0.95),rgba(95,124,255,0.6))] text-xl shadow-[0_12px_40px_rgba(138,77,255,0.28)]">
                 ▶
@@ -34,7 +34,7 @@ export function ProjectCard({ data }: Props) {
 
           <div className="mt-6">
             <div className="flex items-center justify-between text-sm text-white/60">
-              <span>Progress</span>
+              <span>{data.ui.progress}</span>
               <span>{data.project.progress}%</span>
             </div>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/6">
@@ -74,10 +74,10 @@ export function ProjectCard({ data }: Props) {
 
           <div className="mt-4 flex items-center justify-between gap-4 rounded-[22px] border border-white/[0.05] bg-white/[0.045] px-4 py-3 backdrop-blur-md">
             <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-white/45">CineSaaS Preview</p>
-              <p className="mt-1 text-sm text-white/78">Current streaming-style discovery layout used as visual inspiration for the platform.</p>
+              <p className="text-xs uppercase tracking-[0.24em] text-white/45">{data.ui.previewTitle}</p>
+              <p className="mt-1 text-sm text-white/78">{data.ui.previewDescription}</p>
             </div>
-            <span className="rounded-full border border-[rgba(138,77,255,0.28)] bg-[rgba(138,77,255,0.14)] px-3 py-1 text-xs text-white/82">Current work</span>
+            <span className="rounded-full border border-[rgba(138,77,255,0.28)] bg-[rgba(138,77,255,0.14)] px-3 py-1 text-xs text-white/82">{data.ui.currentWork}</span>
           </div>
         </div>
       </div>

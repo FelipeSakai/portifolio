@@ -1,25 +1,23 @@
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/page-header';
+import { type PortfolioData } from '@/data/portfolio';
 
-const items = [
-  'Pushed 3 commits to CineSaaS',
-  'Implemented JWT refresh rotation',
-  'Optimized database queries',
-  'Fixed minor bugs and improved performance',
-];
+type Props = { data: PortfolioData };
 
-export function ActivityContent() {
+export function ActivityContent({ data }: Props) {
+  const copy = data.pages.activity;
+
   return (
     <>
       <PageHeader
-        eyebrow="Activity"
-        title="Recent progress and shipping rhythm"
-        description="A quick view of what has been moving lately, with a focus on code health and shipped improvements."
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
       />
 
       <Card className="p-5 bg-[rgba(10,7,20,0.72)]">
         <div className="space-y-3">
-          {items.map((item, index) => (
+          {copy.items.map((item, index) => (
             <div key={item} className="rounded-2xl border border-white/8 bg-white/4 p-4 text-sm text-white/68">
               <span className="mr-3 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/6 text-xs text-[var(--accent)]">0{index + 1}</span>
               {item}
