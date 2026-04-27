@@ -35,7 +35,7 @@ export function PortfolioShell({ data, children, locale = 'en', theme = 'dark', 
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [githubData, setGithubData] = useState<GithubDashboardData | null>(null);
-  const isProjectsPage = pathname === '/projects';
+  const showRightPanel = pathname === '/';
 
   useEffect(() => {
     let cancelled = false;
@@ -130,7 +130,7 @@ export function PortfolioShell({ data, children, locale = 'en', theme = 'dark', 
   }, [data.githubUsername, locale]);
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden px-4 py-4 sm:px-6 lg:px-8 xl:pl-[296px]">
+    <main className="relative min-h-screen overflow-x-hidden px-4 py-4 sm:px-6 lg:px-8 xl:pl-[296px] xl:pr-8">
       <Sidebar
         data={data}
         locale={locale}
@@ -176,20 +176,16 @@ export function PortfolioShell({ data, children, locale = 'en', theme = 'dark', 
         <section className="relative overflow-hidden rounded-[36px] border border-white/[0.05] bg-[linear-gradient(180deg,rgba(12,8,24,0.96),rgba(6,4,13,0.98))] px-4 py-4 sm:px-5 sm:py-5 xl:px-6 xl:py-6">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_36%_22%,rgba(138,77,255,0.28),transparent_34%),radial-gradient(circle_at_82%_14%,rgba(95,124,255,0.14),transparent_24%),radial-gradient(circle_at_66%_74%,rgba(138,77,255,0.18),transparent_26%)]" />
 
-          <div className="relative z-10 grid gap-6 xl:grid-cols-[minmax(0,1fr)_304px]">
+          <div className={`relative z-10 grid gap-6 ${showRightPanel ? 'xl:grid-cols-[minmax(0,1fr)_304px]' : 'grid-cols-1'}`}>
             <div className="min-w-0 space-y-6">{children}</div>
 
-            <aside className="space-y-4 xl:sticky xl:top-4 xl:self-start">
-              {isProjectsPage ? (
-                <ProjectsRightPanel data={data} locale={locale} />
-              ) : (
-                <>
-                  <StatusCard data={data} />
-                  <OverviewCard data={data} githubData={githubData} />
-                  <ActivityCard data={data} githubData={githubData} />
-                </>
-              )}
-            </aside>
+            {showRightPanel ? (
+              <aside className="space-y-4 xl:sticky xl:top-4 xl:self-start">
+                <StatusCard data={data} />
+                <OverviewCard data={data} githubData={githubData} />
+                <ActivityCard data={data} githubData={githubData} />
+              </aside>
+            ) : null}
           </div>
         </section>
       </div>

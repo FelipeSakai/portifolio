@@ -134,7 +134,7 @@ export const portfolioData: PortfolioData = {
   welcome: 'Welcome to my portfolio',
   location: 'Sao Paulo, Brazil',
   status: 'Available',
-  statusCopy: 'Building CineSaaS: auth, RBAC, tenancy and cinema operations.',
+  statusCopy: 'Studying front-end craft and specializing in backend, APIs, and data.',
   navItems: [
     { label: 'Home', href: '/' },
     { label: 'Projects', href: '/projects' },
@@ -143,7 +143,7 @@ export const portfolioData: PortfolioData = {
     { label: 'Activity', href: '/activity' },
     { label: 'Contact', href: '/contact' },
   ],
-  techStack: ['TypeScript', 'Node.js', 'Fastify', 'PostgreSQL', 'Drizzle', 'Next.js'],
+  techStack: ['Node.js', 'TypeScript', 'Laravel', 'PostgreSQL', 'Next.js', 'Fastify', 'Drizzle', 'Docker'],
   project: {
     name: 'CineSaaS',
     label: 'In Progress',
@@ -383,8 +383,8 @@ export const portfolioData: PortfolioData = {
     },
     skills: {
       eyebrow: 'Skills',
-      title: 'Stack built for product teams',
-      description: 'The toolkit I use to build fast, reliable, and polished interfaces with a strong product mindset.',
+      title: 'Stack map for web and backend',
+      description: 'A visual map of the languages, frameworks, databases, and tooling found across my public GitHub projects.',
       categories: [
         ['Frontend', 'React, Next.js, TypeScript, UI systems'],
         ['Backend', 'Node.js, PostgreSQL, auth and APIs'],
@@ -429,7 +429,7 @@ export const portfolioDataPt: PortfolioData = {
   description: 'Construo aplicacoes escalaveis, seguras e confiaveis com codigo limpo e boa experiencia de uso.',
   welcome: 'Bem-vindo ao meu portfolio',
   status: 'Disponivel',
-  statusCopy: 'Construindo o CineSaaS: auth, RBAC, multi-tenancy e operacao de cinemas.',
+  statusCopy: 'Estudando front-end e me especializando em backend, APIs e dados.',
   navItems: [
     { label: 'Inicio', href: '/' },
     { label: 'Projetos', href: '/projects' },
@@ -674,8 +674,8 @@ export const portfolioDataPt: PortfolioData = {
     },
     skills: {
       eyebrow: 'Skills',
-      title: 'Stack pensada para times de produto',
-      description: 'As ferramentas que uso para construir interfaces rapidas, confiaveis e bem acabadas com mentalidade forte de produto.',
+      title: 'Mapa de stack para web e backend',
+      description: 'Um mapa visual das linguagens, frameworks, bancos e ferramentas presentes nos meus projetos publicos do GitHub.',
       categories: [
         ['Frontend', 'React, Next.js, TypeScript e sistemas de UI'],
         ['Backend', 'Node.js, PostgreSQL, autenticacao e APIs'],

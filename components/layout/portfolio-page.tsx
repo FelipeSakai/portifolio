@@ -19,6 +19,7 @@ type Props = {
 export function PortfolioPage({ page }: Props) {
   const [locale, setLocale] = useState<Locale>('en');
   const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const data = locale === 'pt' ? portfolioDataPt : portfolioData;
 
   useEffect(() => {
@@ -27,22 +28,35 @@ export function PortfolioPage({ page }: Props) {
 
     if (savedLocale === 'en' || savedLocale === 'pt') setLocale(savedLocale);
     if (savedTheme === 'dark' || savedTheme === 'light') setTheme(savedTheme);
+    setPreferencesLoaded(true);
   }, []);
 
   useEffect(() => {
+    if (!preferencesLoaded) return;
+
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = locale === 'pt' ? 'pt-BR' : 'en';
     window.localStorage.setItem('portfolio-locale', locale);
     window.localStorage.setItem('portfolio-theme', theme);
-  }, [locale, theme]);
+  }, [locale, preferencesLoaded, theme]);
+
+  function handleLocaleChange(nextLocale: Locale) {
+    window.localStorage.setItem('portfolio-locale', nextLocale);
+    setLocale(nextLocale);
+  }
+
+  function handleThemeChange(nextTheme: ThemeMode) {
+    window.localStorage.setItem('portfolio-theme', nextTheme);
+    setTheme(nextTheme);
+  }
 
   return (
     <PortfolioShell
       data={data}
       locale={locale}
       theme={theme}
-      onLocaleChange={setLocale}
-      onThemeChange={setTheme}
+      onLocaleChange={handleLocaleChange}
+      onThemeChange={handleThemeChange}
     >
       {renderPage(page, data)}
     </PortfolioShell>
