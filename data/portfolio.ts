@@ -106,7 +106,14 @@ export type PortfolioData = {
       eyebrow: string;
       title: string;
       description: string;
-      items: Array<[string, string]>;
+      items: Array<{
+        period: string;
+        role: string;
+        company: string;
+        summary: string;
+        highlights: string[];
+        stack: string[];
+      }>;
     };
     activity: {
       eyebrow: string;
@@ -130,18 +137,17 @@ export const portfolioData: PortfolioData = {
   githubUsername: 'FelipeSakai',
   headlinePrefix: "Hi, I'm",
   subtitle: 'Full Stack Developer',
-  description: 'I build scalable, secure and reliable applications with clean code and great user experience.',
+  description: 'Full-stack developer graduated in Software Engineering, with strong backend experience in PHP, Laravel, PostgreSQL, REST APIs, integrations, and product interfaces.',
   welcome: 'Welcome to my portfolio',
-  location: 'Sao Paulo, Brazil',
+  location: 'Dourados-MS, Brazil',
   status: 'Available',
-  statusCopy: 'Studying front-end craft and specializing in backend, APIs, and data.',
+  statusCopy: 'Building full-stack systems with Laravel, PostgreSQL, APIs, integrations, Node.js, and polished interfaces.',
   navItems: [
-    { label: 'Home', href: '/' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'Skills', href: '/skills' },
-    { label: 'Experience', href: '/experience' },
-    { label: 'Activity', href: '/activity' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Home', href: '/#home' },
+    { label: 'Projects', href: '/#projects' },
+    { label: 'Stack', href: '/#skills' },
+    { label: 'Experience', href: '/#experience' },
+    { label: 'Contact', href: '/#contact' },
   ],
   techStack: ['Node.js', 'TypeScript', 'Laravel', 'PostgreSQL', 'Next.js', 'Fastify', 'Drizzle', 'Docker'],
   project: {
@@ -199,10 +205,10 @@ export const portfolioData: PortfolioData = {
   pages: {
     projects: {
       eyebrow: 'Projects',
-      title: 'Selected work built like products',
-      description: 'A focused view of the systems I have been shaping, with the CineSaaS platform as the main flagship and a few supporting initiatives around it.',
+      title: 'Full-stack projects with strong backend foundations',
+      description: 'A focused view of SaaS foundations, Laravel applications, APIs, database modeling, authentication flows, and product interfaces.',
       dashboardTitle: 'Project Operations',
-      dashboardSubtitle: 'A portfolio control room for real repos, study products, and backend labs.',
+      dashboardSubtitle: 'A portfolio control room for real repositories, full-stack products, APIs, and database-driven systems.',
       labels: {
         project: 'Project',
         category: 'Category',
@@ -216,8 +222,8 @@ export const portfolioData: PortfolioData = {
       stats: [
         { label: 'Tracked repos', value: '7', delta: 'Portfolio set' },
         { label: 'Main product', value: 'CineSaaS', delta: 'Backend SaaS' },
-        { label: 'Backend focus', value: '4', delta: 'APIs / architecture' },
-        { label: 'Frontend apps', value: '3', delta: 'Next.js / React' },
+        { label: 'Backend focus', value: 'APIs', delta: 'Architecture / data' },
+        { label: 'Frontend work', value: 'UI', delta: 'Next.js / React' },
       ],
       portfolio: [
         {
@@ -229,7 +235,7 @@ export const portfolioData: PortfolioData = {
           stage: 'Core modules',
           summary: 'Multi-tenant backend for cinema operations with IAM/Auth, RBAC, movies, rooms, sessions, seats, and E2E tests.',
           stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Drizzle', 'Docker'],
-          image: '/images/image.png',
+          image: '/images/Cinesaas.png',
           objective: 'Model a serious backend SaaS foundation for cinema management, with tenant isolation and operational modules evolving incrementally.',
           techDetails: [
             'Fastify keeps the HTTP layer lean while services and repositories hold business rules.',
@@ -244,13 +250,13 @@ export const portfolioData: PortfolioData = {
           name: 'desculp.ai',
           href: 'https://github.com/FelipeSakai/desculp.ai',
           createdAt: '2026',
-          category: 'Full-stack product',
+          category: 'API + product interface',
           status: 'MVP complete',
           stage: 'Local testing',
-          summary: 'Excuse generator with Next.js frontend and NestJS backend, using deterministic rules instead of external AI.',
+          summary: 'Full-stack MVP with a NestJS backend endpoint, deterministic generation rules, and a Next.js interface consuming the API.',
           stack: ['Next.js', 'NestJS', 'TypeScript', 'Tailwind'],
           image: '/images/desculp.ai.png',
-          objective: 'Deliver a complete full-stack MVP with a simple form flow, predictable generation rules, and a clean separation between frontend and backend.',
+          objective: 'Practice API design, backend rule organization, and clean frontend/backend separation in a complete MVP.',
           techDetails: [
             'Next.js handles the product interface, form flow, copy action, and regeneration interaction.',
             'NestJS exposes the generation endpoint and organizes the deterministic text composition rules.',
@@ -269,7 +275,7 @@ export const portfolioData: PortfolioData = {
           stage: 'Auth + tests',
           summary: 'Node.js API focused on authentication, Fastify routes, Prisma/PostgreSQL integration, Swagger, and E2E tests.',
           stack: ['Fastify', 'Prisma', 'PostgreSQL', 'Vitest'],
-          image: '/images/Gympass.png',
+          image: '/images/GymPas.png',
           objective: 'Practice a production-like backend API with authentication, persistence, documentation, and testing discipline.',
           techDetails: [
             'Fastify structures the API layer with plugins, routes, and authentication concerns.',
@@ -338,7 +344,7 @@ export const portfolioData: PortfolioData = {
         {
           name: 'next-airbnb',
           href: 'https://github.com/FelipeSakai/next-airbnb',
-          category: 'Frontend clone',
+          category: 'Interface study',
           status: 'Started',
           stage: 'Interface build',
           summary: 'Next.js interface study focused on layout composition, component structure, and Tailwind-powered product UI.',
@@ -373,45 +379,56 @@ export const portfolioData: PortfolioData = {
         },
       ],
       moreWork: 'More work',
-      workItems: [
-        'Admin tools for internal operations and permissions.',
-        'Dashboard experiments with analytics-first interfaces.',
-        'Reusable front-end systems for fast product shipping.',
-      ],
+      workItems: ['Laravel systems with CRUD flows, relational data, and usable interfaces.', 'Node.js API studies with authentication, validation, and product flows.', 'Full-stack foundations focused on architecture, maintainability, and delivery.'],
       focus: 'Focus',
-      focusItems: ['Front-end structure with product-grade hierarchy.', 'Dashboard interaction patterns and discovery UX.'],
+      focusItems: ['Full-stack development with backend strength, APIs, data modeling, and service integration.', 'Clean code, product-minded UI, tests, Git workflow, and safe evolution of existing systems.'],
     },
     skills: {
       eyebrow: 'Skills',
-      title: 'Stack map for web and backend',
-      description: 'A visual map of the languages, frameworks, databases, and tooling found across my public GitHub projects.',
+      title: 'Stack for full-stack products',
+      description: 'A practical stack around Laravel, Node.js, React, Next.js, relational databases, API contracts, validation, testing, and maintainable product code.',
       categories: [
-        ['Frontend', 'React, Next.js, TypeScript, UI systems'],
-        ['Backend', 'Node.js, PostgreSQL, auth and APIs'],
-        ['Infra', 'Docker, deployments and env management'],
-        ['Quality', 'Clean code, refactor-ready structure'],
+        ['Backend', 'PHP, Laravel, Node.js, Fastify, NestJS'],
+        ['Databases', 'PostgreSQL, MySQL, Prisma, Drizzle'],
+        ['Frontend', 'React, Next.js, TypeScript, Tailwind'],
+        ['Quality', 'REST APIs, auth, validation, tests, Git'],
       ],
     },
     experience: {
       eyebrow: 'Experience',
-      title: 'A concise path through product work',
-      description: 'Selected milestones that reflect how I think about building software: architecture first, UI clarity second, shipping third.',
+      title: 'Professional path in backend and systems',
+      description: 'A concise timeline from technical support and database contact to backend development, APIs, integrations, and scalable services.',
       items: [
-        ['2024', 'Focused on CineSaaS and product-grade interfaces with scalable front-end architecture.'],
-        ['2023', 'Shipped systems for permissions, dashboards, and developer tooling.'],
-        ['2022', 'Worked across full-stack features, integrations, and UI polish.'],
+        {
+          period: 'Current',
+          role: 'Backend Developer',
+          company: 'ApromsNet',
+          summary:
+            'I work on backend systems with PHP, Laravel, APIs, relational databases, and service integrations, keeping business rules organized and communication between frontend and backend stable.',
+          highlights: ['REST APIs and integrations', 'Business rules and authentication', 'PostgreSQL queries, modeling, and performance', 'Node.js microservices and distributed services'],
+          stack: ['PHP', 'Laravel', 'PostgreSQL', 'REST APIs', 'Node.js', 'Git'],
+        },
+        {
+          period: 'First role',
+          role: 'Technical Support',
+          company: 'OM Informatica',
+          summary:
+            'I supported clients directly, diagnosed operational issues, helped solve day-to-day system problems, and had frequent contact with database routines and data troubleshooting.',
+          highlights: ['Client support', 'Problem diagnosis', 'Database contact', 'System troubleshooting'],
+          stack: ['Support', 'SQL', 'Databases', 'Customer service'],
+        },
       ],
     },
     activity: {
       eyebrow: 'Activity',
-      title: 'Recent progress and shipping rhythm',
-      description: 'A quick view of what has been moving lately, with a focus on code health and shipped improvements.',
+      title: 'Recent product and code progress',
+      description: 'A quick view of recent work around authentication, database queries, API modules, interface polish, and code quality.',
       items: ['Pushed 3 commits to CineSaaS', 'Implemented JWT refresh rotation', 'Optimized database queries', 'Fixed minor bugs and improved performance'],
     },
     contact: {
       eyebrow: 'Contact',
-      title: 'Let us build something polished',
-      description: 'If the goal is a strong product presence, the fastest path is a simple conversation and a clear brief.',
+      title: 'Let us build reliable digital products',
+      description: 'I am interested in environments that value technical quality, clean architecture, usable interfaces, continuous learning, and well-structured code.',
       contacts: [
         ['Email', 'felipe@example.com'],
         ['GitHub', 'github.com/FelipeSakai'],
@@ -426,17 +443,16 @@ export const portfolioDataPt: PortfolioData = {
   role: 'DESENVOLVEDOR',
   headlinePrefix: 'Oi, eu sou',
   subtitle: 'Desenvolvedor Full Stack',
-  description: 'Construo aplicacoes escalaveis, seguras e confiaveis com codigo limpo e boa experiencia de uso.',
+  description: 'Desenvolvedor full-stack graduado em Engenharia de Software, com forte experiencia em backend, PHP, Laravel, PostgreSQL, APIs REST, integracoes e interfaces de produto.',
   welcome: 'Bem-vindo ao meu portfolio',
   status: 'Disponivel',
-  statusCopy: 'Estudando front-end e me especializando em backend, APIs e dados.',
+  statusCopy: 'Construindo sistemas full-stack com Laravel, PostgreSQL, APIs, integracoes, Node.js e interfaces bem acabadas.',
   navItems: [
-    { label: 'Inicio', href: '/' },
-    { label: 'Projetos', href: '/projects' },
-    { label: 'Skills', href: '/skills' },
-    { label: 'Experiencia', href: '/experience' },
-    { label: 'Atividade', href: '/activity' },
-    { label: 'Contato', href: '/contact' },
+    { label: 'Inicio', href: '/#home' },
+    { label: 'Projetos', href: '/#projects' },
+    { label: 'Stack', href: '/#skills' },
+    { label: 'Experiencia', href: '/#experience' },
+    { label: 'Contato', href: '/#contact' },
   ],
   project: {
     ...portfolioData.project,
@@ -490,10 +506,10 @@ export const portfolioDataPt: PortfolioData = {
   pages: {
     projects: {
       eyebrow: 'Projetos',
-      title: 'Trabalhos selecionados com mentalidade de produto',
-      description: 'Uma visao focada dos sistemas que venho construindo, com CineSaaS como principal projeto e outras iniciativas de apoio ao redor dele.',
+      title: 'Projetos full-stack com base forte em backend',
+      description: 'Uma visao focada de bases SaaS, aplicacoes Laravel, APIs, modelagem de dados, autenticacao e interfaces de produto.',
       dashboardTitle: 'Operacao de Projetos',
-      dashboardSubtitle: 'Um painel de controle para repos reais, produtos de estudo e laboratorios backend.',
+      dashboardSubtitle: 'Um painel para repos reais, produtos full-stack, APIs e sistemas orientados por banco de dados.',
       labels: {
         project: 'Projeto',
         category: 'Categoria',
@@ -507,8 +523,8 @@ export const portfolioDataPt: PortfolioData = {
       stats: [
         { label: 'Repos mapeados', value: '7', delta: 'Portfolio' },
         { label: 'Produto principal', value: 'CineSaaS', delta: 'Backend SaaS' },
-        { label: 'Foco backend', value: '4', delta: 'APIs / arquitetura' },
-        { label: 'Apps frontend', value: '3', delta: 'Next.js / React' },
+        { label: 'Foco backend', value: 'APIs', delta: 'Arquitetura / dados' },
+        { label: 'Frontend', value: 'UI', delta: 'Next.js / React' },
       ],
       portfolio: [
         {
@@ -520,7 +536,7 @@ export const portfolioDataPt: PortfolioData = {
           stage: 'Modulos core',
           summary: 'Backend multi-tenant para operacao de cinemas com IAM/Auth, RBAC, filmes, salas, sessoes, assentos e testes E2E.',
           stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Drizzle', 'Docker'],
-          image: '/images/image.png',
+          image: '/images/Cinesaas.png',
           objective: 'Modelar uma base backend SaaS seria para gestao de cinemas, com isolamento por tenant e modulos operacionais evoluindo de forma incremental.',
           techDetails: [
             'Fastify mantem a camada HTTP enxuta enquanto services e repositories concentram regras de negocio.',
@@ -535,13 +551,13 @@ export const portfolioDataPt: PortfolioData = {
           name: 'desculp.ai',
           href: 'https://github.com/FelipeSakai/desculp.ai',
           createdAt: '2026',
-          category: 'Produto full-stack',
+          category: 'API + interface de produto',
           status: 'MVP completo',
           stage: 'Teste local',
-          summary: 'Gerador de desculpas com frontend Next.js e backend NestJS, usando regras deterministicas em vez de IA externa.',
+          summary: 'MVP full-stack com endpoint NestJS, regras deterministicas de geracao e interface Next.js consumindo a API.',
           stack: ['Next.js', 'NestJS', 'TypeScript', 'Tailwind'],
           image: '/images/desculp.ai.png',
-          objective: 'Entregar um MVP full-stack completo com fluxo simples de formulario, regras previsiveis de geracao e separacao clara entre front e backend.',
+          objective: 'Praticar design de API, organizacao de regras backend e separacao clara entre frontend e backend em um MVP completo.',
           techDetails: [
             'Next.js cuida da interface, formulario, acao de copiar e fluxo de regeracao.',
             'NestJS expoe o endpoint de geracao e organiza as regras deterministicas de composicao textual.',
@@ -560,7 +576,7 @@ export const portfolioDataPt: PortfolioData = {
           stage: 'Auth + testes',
           summary: 'API Node.js com foco em autenticacao, rotas Fastify, integracao Prisma/PostgreSQL, Swagger e testes E2E.',
           stack: ['Fastify', 'Prisma', 'PostgreSQL', 'Vitest'],
-          image: '/images/Gympass.png',
+          image: '/images/GymPas.png',
           objective: 'Praticar uma API backend proxima de producao com autenticacao, persistencia, documentacao e disciplina de testes.',
           techDetails: [
             'Fastify estrutura a camada de API com plugins, rotas e preocupacoes de autenticacao.',
@@ -629,7 +645,7 @@ export const portfolioDataPt: PortfolioData = {
         {
           name: 'next-airbnb',
           href: 'https://github.com/FelipeSakai/next-airbnb',
-          category: 'Clone frontend',
+          category: 'Estudo de interface',
           status: 'Iniciado',
           stage: 'Interface',
           summary: 'Estudo de interface em Next.js com foco em composicao de layout, componentes e UI de produto com Tailwind.',
@@ -664,45 +680,56 @@ export const portfolioDataPt: PortfolioData = {
         },
       ],
       moreWork: 'Mais trabalhos',
-      workItems: [
-        'Ferramentas administrativas para operacoes internas e permissoes.',
-        'Experimentos de dashboard com interfaces orientadas por analytics.',
-        'Sistemas front-end reutilizaveis para entregar produtos com velocidade.',
-      ],
+      workItems: ['Sistemas Laravel com CRUD, dados relacionais e interfaces usaveis.', 'Estudos de API Node.js com autenticacao, validacao e fluxos de produto.', 'Bases full-stack focadas em arquitetura, manutenibilidade e entrega.'],
       focus: 'Foco',
-      focusItems: ['Estrutura front-end com hierarquia de produto.', 'Padroes de interacao para dashboards e discovery UX.'],
+      focusItems: ['Desenvolvimento full-stack com forca em backend, APIs, modelagem de dados e integracao de servicos.', 'Codigo limpo, UI com mentalidade de produto, testes, Git e evolucao segura de sistemas existentes.'],
     },
     skills: {
       eyebrow: 'Skills',
-      title: 'Mapa de stack para web e backend',
-      description: 'Um mapa visual das linguagens, frameworks, bancos e ferramentas presentes nos meus projetos publicos do GitHub.',
+      title: 'Stack para produtos full-stack',
+      description: 'Uma stack pratica em torno de Laravel, Node.js, React, Next.js, bancos relacionais, contratos de API, validacao, testes e codigo manutenivel.',
       categories: [
-        ['Frontend', 'React, Next.js, TypeScript e sistemas de UI'],
-        ['Backend', 'Node.js, PostgreSQL, autenticacao e APIs'],
-        ['Infra', 'Docker, deploys e gerenciamento de ambiente'],
-        ['Qualidade', 'Codigo limpo e estrutura preparada para refatoracao'],
+        ['Backend', 'PHP, Laravel, Node.js, Fastify, NestJS'],
+        ['Bancos', 'PostgreSQL, MySQL, Prisma, Drizzle'],
+        ['Frontend', 'React, Next.js, TypeScript e Tailwind'],
+        ['Qualidade', 'APIs REST, auth, validacao, testes e Git'],
       ],
     },
     experience: {
       eyebrow: 'Experiencia',
-      title: 'Uma trajetoria concisa em produto',
-      description: 'Marcos selecionados que refletem como penso software: arquitetura primeiro, clareza de UI depois, entrega sempre.',
+      title: 'Trajetoria profissional em backend e sistemas',
+      description: 'Uma timeline objetiva desde suporte tecnico e contato com banco de dados ate desenvolvimento backend, APIs, integracoes e servicos escalaveis.',
       items: [
-        ['2024', 'Foco no CineSaaS e em interfaces com qualidade de produto usando arquitetura front-end escalavel.'],
-        ['2023', 'Entrega de sistemas para permissoes, dashboards e ferramentas para desenvolvedores.'],
-        ['2022', 'Atuacao em features full-stack, integracoes e refinamento de UI.'],
+        {
+          period: 'Atual',
+          role: 'Desenvolvedor Backend',
+          company: 'ApromsNet',
+          summary:
+            'Atuo no desenvolvimento de sistemas backend com PHP, Laravel, APIs, bancos relacionais e integracoes, mantendo regras de negocio organizadas e a comunicacao entre frontend e backend estavel.',
+          highlights: ['APIs REST e integracoes', 'Regras de negocio e autenticacao', 'PostgreSQL, modelagem e performance', 'Microservicos em Node.js e servicos distribuidos'],
+          stack: ['PHP', 'Laravel', 'PostgreSQL', 'REST APIs', 'Node.js', 'Git'],
+        },
+        {
+          period: 'Primeiro emprego',
+          role: 'Suporte Tecnico',
+          company: 'OM Informatica',
+          summary:
+            'Atuei ajudando clientes diretamente, diagnosticando problemas operacionais, resolvendo duvidas do dia a dia e tendo bastante contato com rotinas de banco de dados e analise de informacoes.',
+          highlights: ['Atendimento a clientes', 'Diagnostico de problemas', 'Contato com banco de dados', 'Suporte a sistemas'],
+          stack: ['Suporte', 'SQL', 'Banco de dados', 'Atendimento'],
+        },
       ],
     },
     activity: {
       eyebrow: 'Atividade',
-      title: 'Progresso recente e ritmo de entrega',
-      description: 'Uma visao rapida do que evoluiu nos ultimos dias, com foco em saude de codigo e melhorias entregues.',
+      title: 'Progresso recente em produto e codigo',
+      description: 'Uma visao rapida de evolucoes em autenticacao, consultas de banco, modulos de API, acabamento de interface e qualidade de codigo.',
       items: ['Enviei 3 commits para o CineSaaS', 'Implementei rotacao de refresh token JWT', 'Otimizei queries de banco de dados', 'Corrigi bugs menores e melhorei performance'],
     },
     contact: {
       eyebrow: 'Contato',
-      title: 'Vamos construir algo bem acabado',
-      description: 'Se o objetivo e uma presenca forte de produto, o caminho mais rapido e uma conversa simples e um briefing claro.',
+      title: 'Vamos construir produtos digitais confiaveis',
+      description: 'Tenho interesse em ambientes que valorizam qualidade tecnica, arquitetura limpa, interfaces usaveis, aprendizado continuo e codigo bem estruturado.',
       contacts: [
         ['Email', 'felipe@example.com'],
         ['GitHub', 'github.com/FelipeSakai'],

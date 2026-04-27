@@ -62,7 +62,7 @@ export function ProjectCard({ data }: Props) {
         <div className="rounded-[28px] border border-white/[0.05] bg-[linear-gradient(180deg,rgba(18,12,36,0.82),rgba(10,7,20,0.94))] p-4 shadow-[0_30px_80px_rgba(0,0,0,0.28)]">
           <div className="relative min-h-[320px] overflow-hidden rounded-[24px] border border-white/[0.05] bg-[#0c0a18] xl:min-h-[460px]">
             <Image
-              src="/images/image.png"
+              src="/images/Cinesaas.png"
               alt="CineSaaS preview"
               fill
               className="object-cover object-top"

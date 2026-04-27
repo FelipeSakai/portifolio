@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,11 @@ type Props = {
 
 const navIcons: Record<string, typeof HomeIcon> = {
   '/': HomeIcon,
+  '/#home': HomeIcon,
+  '/#projects': CodeIcon,
+  '/#skills': UsersIcon,
+  '/#experience': BriefcaseIcon,
+  '/#contact': MailIcon,
   '/projects': CodeIcon,
   '/skills': UsersIcon,
   '/experience': BriefcaseIcon,
@@ -27,14 +33,23 @@ const navIcons: Record<string, typeof HomeIcon> = {
 
 export function Sidebar({ data, locale = 'en', theme = 'dark', className = '', onNavigate, onLocaleChange, onThemeChange }: Props) {
   const pathname = usePathname();
+  const [hash, setHash] = useState('');
   const year = new Date().getFullYear();
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash || '#home');
+
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
 
   return (
     <aside
       className={`glass-card-strong flex min-h-0 flex-col justify-between overflow-hidden rounded-[34px] border border-white/[0.055] bg-[radial-gradient(circle_at_52%_0%,rgba(138,77,255,0.14),transparent_34%),linear-gradient(180deg,rgba(11,7,23,0.97),rgba(5,3,12,0.96))] px-5 py-7 shadow-[0_28px_90px_rgba(0,0,0,0.34)] backdrop-blur-2xl ${className}`}
     >
       <div className="relative z-10">
-        <Link href="/" onClick={onNavigate} className="group block px-2" aria-label="Go to home">
+        <Link href="/#home" onClick={onNavigate} className="group block px-2" aria-label="Go to home">
           <p className="bg-[linear-gradient(135deg,#caa9ff,#8a4dff_56%,#6c79ff)] bg-clip-text text-[2.15rem] font-bold leading-none tracking-[-0.08em] text-transparent transition group-hover:brightness-110">
             {data.brand}
           </p>
@@ -46,7 +61,8 @@ export function Sidebar({ data, locale = 'en', theme = 'dark', className = '', o
         <nav className="mt-3 space-y-2" aria-label="Primary navigation">
           {data.navItems.map((item) => {
             const Icon = navIcons[item.href] ?? CodeIcon;
-            const active = pathname === item.href;
+            const itemHash = item.href.includes('#') ? `#${item.href.split('#')[1]}` : '';
+            const active = pathname === item.href || (pathname === '/' && itemHash === (hash || '#home'));
             return (
               <Link
                 key={item.label}
@@ -100,7 +116,7 @@ export function Sidebar({ data, locale = 'en', theme = 'dark', className = '', o
           </div>
         </div>
 
-        <Button href="/contact" variant="secondary" className="w-full justify-between border-white/[0.08] bg-white/[0.055] px-4 py-3.5 hover:bg-white/[0.08]" onClick={onNavigate}>
+        <Button href="/#contact" variant="secondary" className="w-full justify-between border-white/[0.08] bg-white/[0.055] px-4 py-3.5 hover:bg-white/[0.08]" onClick={onNavigate}>
           <span className="flex items-center gap-2">
             <MailIcon className="h-4 w-4" />
             {data.ui.letsTalk}
