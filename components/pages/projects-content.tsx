@@ -23,7 +23,8 @@ export function ProjectsContent({ data }: Props) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [sortDescending, setSortDescending] = useState(true);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProjectName, setSelectedProjectName] = useState<string | null>(null);
+  const selectedProject = selectedProjectName ? projects.find((project) => project.name === selectedProjectName) ?? null : null;
   const labels = {
     eyebrow: isPt ? 'Portfolio' : 'Portfolio',
     title: isPt ? 'Projetos' : 'Projects',
@@ -69,15 +70,15 @@ export function ProjectsContent({ data }: Props) {
   }, [activeFilter, projects, query, sortDescending]);
 
   useEffect(() => {
-    if (!selectedProject) return;
+    if (!selectedProjectName) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedProject(null);
+      if (event.key === 'Escape') setSelectedProjectName(null);
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject]);
+  }, [selectedProjectName]);
 
   return (
     <div className="projects-page">
@@ -152,13 +153,13 @@ export function ProjectsContent({ data }: Props) {
 
         <div className={`mt-5 grid gap-4 ${viewMode === 'grid' ? 'lg:grid-cols-2' : 'grid-cols-1'}`}>
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.name} project={project} labels={labels} viewMode={viewMode} onOpen={() => setSelectedProject(project)} />
+            <ProjectCard key={project.name} project={project} labels={labels} viewMode={viewMode} onOpen={() => setSelectedProjectName(project.name)} />
           ))}
         </div>
       </Card>
 
       {selectedProject ? (
-        <ProjectModal project={selectedProject} labels={labels} onClose={() => setSelectedProject(null)} />
+        <ProjectModal project={selectedProject} labels={labels} onClose={() => setSelectedProjectName(null)} />
       ) : null}
     </div>
   );
